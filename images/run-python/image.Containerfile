@@ -7,51 +7,52 @@
 # (moby/buildkit:v0.33.1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea):
 #   buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
 #     --opt platform=linux/amd64,linux/arm64 \
-#     --opt build-arg:SOURCE_DATE_EPOCH=1795305600 \
+#     --opt build-arg:SOURCE_DATE_EPOCH=1795910400 \
 #     --output type=oci,dest=image.tar,rewrite-timestamp=true
 # from a context staged with `clearcutt-factory render --context-dir`.
 
 ARG TARGETARCH
 
 # ---- image ----
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:be019c1c74fe69204a42c4e10bc4d886a49bf5403ffa74374ef7baa408fc9a26 AS packages-amd64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS packages-amd64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
 apk add --no-cache --repositories-file /dev/null \
   --repository https://apk.cgr.dev/chainguard \
   apk-tools=2.14.13-r1 \
-  busybox=1.38.0-r3 \
-  ca-certificates-bundle=20261020-r0 \
+  busybox=1.38.0-r4 \
+  ca-certificates-bundle=20261020-r1 \
   gdbm=1.26-r10 \
-  glibc-2.44=2.44-r24 \
-  glibc-2.44-locale-posix=2.44-r24 \
-  ld-linux-2.44=2.44-r24 \
+  glibc-2.43-iconv-common=2.43-r38 \
+  glibc-2.44=2.44-r31 \
+  glibc-2.44-locale-posix=2.44-r31 \
+  ld-linux-2.44=2.44-r31 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
   libbz2-1=1.0.8-r31 \
-  libcrypt1-2.44=2.44-r24 \
+  libcrypt1-2.44=2.44-r31 \
   libcrypto3=3.6.5-r5 \
-  libexpat1=2.10.0-r1 \
-  libffi=3.8.1-r0 \
+  libexpat1=2.11.0-r0 \
+  libffi=3.8.2-r0 \
   libgcc=16.2.0-r5 \
   libssl3=3.6.5-r5 \
   libstdc++=16.2.0-r5 \
   libuuid=2.42.4-r3 \
   libxcrypt=4.5.2-r8 \
-  libxml2-16=2.15.4-r4 \
-  libzstd1=1.5.7-r15 \
+  libxml2-16=2.15.4-r6 \
+  libzstd1=1.6.0-r0 \
   mpdecimal=4.0.1-r7 \
-  ncurses=6.6.20261121-r0 \
-  ncurses-terminfo-base=6.6.20261121-r0 \
+  ncurses=6.6.20261128-r0 \
+  ncurses-terminfo-base=6.6.20261128-r0 \
   openssl-4.0-libcrypto=4.0.3-r8 \
   openssl-4.0-libssl=4.0.3-r8 \
-  openssl-provider-legacy-allowed=4.1.0-r0 \
-  py3-pip-wheel=26.2.2-r3 \
-  python-3.14=3.14.10_git20261118-r0 \
-  python-3.14-base=3.14.10_git20261118-r0 \
-  python-3.14-runtime=3.14.10_git20261118-r0 \
+  openssl-provider-legacy-allowed=4.1.0-r1 \
+  py3-pip-wheel=26.3-r0 \
+  python-3.14=3.14.10_git20261125-r0 \
+  python-3.14-base=3.14.10_git20261125-r0 \
+  python-3.14-runtime=3.14.10_git20261125-r0 \
   readline=8.3-r4 \
   sqlite-libs=3.54.1-r1 \
   tzdata=2026f-r1 \
@@ -78,37 +79,38 @@ awk '
     exit bad
   }' - /lib/apk/db/installed <<'LOCKED'
 apk-tools 2.14.13-r1 Q14YF4Kelxu3Rgq9+JxTy+N61oS/I=
-busybox 1.38.0-r3 Q1nJ0RNPYKE/6p9+1WgdqC1lA0JnM=
-ca-certificates-bundle 20261020-r0 Q19P7fzB945PuRaQEnzg9napiRzKE=
+busybox 1.38.0-r4 Q1jhIRCvcJEWA3sI2roAiWE4IeUIE=
+ca-certificates-bundle 20261020-r1 Q1KM8rfs/fuIpS1nqnIz9biSSN5L4=
 gdbm 1.26-r10 Q1Hz3RQwsMF42oY6/XdR+cvuPvaaI=
-glibc-2.44 2.44-r24 Q1ucqZun4XzfAqvjin20zBOBgaczc=
-glibc-2.44-locale-posix 2.44-r24 Q1E9zOeLWihxnzPi1DiL7NaKstVTw=
-ld-linux-2.44 2.44-r24 Q1UxST265ocCUIHd0q543o+OPQ0mg=
+glibc-2.43-iconv-common 2.43-r38 Q1PJEJVQjiFeXH1LfPQS5cOvc4oos=
+glibc-2.44 2.44-r31 Q1v3p6xevr11qTiy6SMBAWIdJ25lA=
+glibc-2.44-locale-posix 2.44-r31 Q1zrJFXE7fsQKnhWqhkzQI7pdFykM=
+ld-linux-2.44 2.44-r31 Q1YrE7ScoTCm9oIxEpR6IovpP6Wcc=
 libbrotlicommon1 1.2.1-r4 Q1COZSrx/FvfYz7P8A5i8Efk+Te4Y=
 libbrotlidec1 1.2.1-r4 Q1ytpxBJMhBm3PQEnszbJfHgljQDg=
 libbrotlienc1 1.2.1-r4 Q1WvMjqhPxtupIzptfF5isxhh/qs8=
 libbz2-1 1.0.8-r31 Q1w3lPNIRO2HgicFqZrR2d/a20ShU=
-libcrypt1-2.44 2.44-r24 Q1O2y7Gs/Dw03arbgFZh2022/JUoY=
+libcrypt1-2.44 2.44-r31 Q1pxJ3B7bkhT+oQ41qNvFQXkX70N0=
 libcrypto3 3.6.5-r5 Q12JONrpXfu8gu2IlmYlARH09n4hc=
-libexpat1 2.10.0-r1 Q1/qFHF88NrKvQQcegKi7sppEYI5M=
-libffi 3.8.1-r0 Q1k0yoDmmqexcedcxqWYsksAWVnE4=
+libexpat1 2.11.0-r0 Q1YR60Aw/s1ECvDNZYjbEjGjqKKzY=
+libffi 3.8.2-r0 Q1FgOP0FA9NlyDwHL/PTdIyrqWXd4=
 libgcc 16.2.0-r5 Q1u+PM7EtOrS8BQarHdsB57bgL/qo=
 libssl3 3.6.5-r5 Q1Lfx+Bfr91VnKL7aK8HQ9fL9pG98=
 libstdc++ 16.2.0-r5 Q1wNvmDlIci7wQC7IqQABk22WJfmQ=
 libuuid 2.42.4-r3 Q1fVqkVtqAWCN1aDn+Av3O1SVcbi4=
 libxcrypt 4.5.2-r8 Q1+8LswRqfx4C6qb8NnOfwhjKSNWc=
-libxml2-16 2.15.4-r4 Q1k4nsk7gkxVNpwdXHfgFU3nzdFRA=
-libzstd1 1.5.7-r15 Q1FZp0aUhoi516JURv7MX3QwVsLs8=
+libxml2-16 2.15.4-r6 Q1Aty6Ss9PsnRlKxOdP5fDZxD8zmU=
+libzstd1 1.6.0-r0 Q1fWUIamGHVFRr9donQmstjBisJOQ=
 mpdecimal 4.0.1-r7 Q1sD3OY8dKNutPgd2c3yqkhPiog6A=
-ncurses 6.6.20261121-r0 Q1963Cb/b3X4PH3bc60znNvXMtyCU=
-ncurses-terminfo-base 6.6.20261121-r0 Q1n4CUKOyTTVgzQO4CuMczUaEuqr0=
+ncurses 6.6.20261128-r0 Q1TJ/Hp/1Uy/5xqd0mRGGV6Vw3Gvs=
+ncurses-terminfo-base 6.6.20261128-r0 Q155TIsyxp1jfL1HrfU8l1Cz1w1tk=
 openssl-4.0-libcrypto 4.0.3-r8 Q1W9piTcgyubhrducJCMM7+qErDxo=
 openssl-4.0-libssl 4.0.3-r8 Q1arwi4n4L3VZ3S8YJ6P4WwY/7JjY=
-openssl-provider-legacy-allowed 4.1.0-r0 Q1K5CR6PVd/wWU++lG1SG1MRrQkJA=
-py3-pip-wheel 26.2.2-r3 Q1SkqZjhf3ZJmO9s6iCuukpDjOEmg=
-python-3.14 3.14.10_git20261118-r0 Q1v72plEtVhJm9iKTgtN8VvrtAmgI=
-python-3.14-base 3.14.10_git20261118-r0 Q1P6K4FwUu8cAn/Dl7LvCwk0iG5+c=
-python-3.14-runtime 3.14.10_git20261118-r0 Q1zWTQLjo/av6ccHcRG/MmxysMUgE=
+openssl-provider-legacy-allowed 4.1.0-r1 Q1MJbi7jyRBoS1VddlE1o/2DO4hEg=
+py3-pip-wheel 26.3-r0 Q1b30Bqs7s/ZBftvN0p6rDNUuiPjQ=
+python-3.14 3.14.10_git20261125-r0 Q1KXeRbxrs2dHTT+wuV18pbJBY1Ks=
+python-3.14-base 3.14.10_git20261125-r0 Q1PxFSW3BMLuCUOoth52P+cHO2tZI=
+python-3.14-runtime 3.14.10_git20261125-r0 Q1jHJE6pnzND4bMuzvu5ceJSotuRE=
 readline 8.3-r4 Q1Z5EWC+40vbRsYCdaRSCguzdKdfo=
 sqlite-libs 3.54.1-r1 Q1ZXhs/q6hCO4kvF/4EYuXG7sF/1k=
 tzdata 2026f-r1 Q1cdrGv6s+qn9lI+45Ryun/zMCgk8=
@@ -120,44 +122,45 @@ zlib 1.4-r0 Q1qVwTiCkkizmeQd8KP04a2CqR+38=
 LOCKED
 FACTORY_EOF
 
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:be019c1c74fe69204a42c4e10bc4d886a49bf5403ffa74374ef7baa408fc9a26 AS packages-arm64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS packages-arm64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
 apk add --no-cache --repositories-file /dev/null \
   --repository https://apk.cgr.dev/chainguard \
   apk-tools=2.14.13-r1 \
-  busybox=1.38.0-r3 \
-  ca-certificates-bundle=20261020-r0 \
+  busybox=1.38.0-r4 \
+  ca-certificates-bundle=20261020-r1 \
   gdbm=1.26-r10 \
-  glibc-2.44=2.44-r24 \
-  glibc-2.44-locale-posix=2.44-r24 \
-  ld-linux-2.44=2.44-r24 \
+  glibc-2.43-iconv-common=2.43-r38 \
+  glibc-2.44=2.44-r31 \
+  glibc-2.44-locale-posix=2.44-r31 \
+  ld-linux-2.44=2.44-r31 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
   libbz2-1=1.0.8-r31 \
-  libcrypt1-2.44=2.44-r24 \
+  libcrypt1-2.44=2.44-r31 \
   libcrypto3=3.6.5-r5 \
-  libexpat1=2.10.0-r1 \
-  libffi=3.8.1-r0 \
+  libexpat1=2.11.0-r0 \
+  libffi=3.8.2-r0 \
   libgcc=16.2.0-r5 \
   libssl3=3.6.5-r5 \
   libstdc++=16.2.0-r5 \
   libuuid=2.42.4-r3 \
   libxcrypt=4.5.2-r8 \
-  libxml2-16=2.15.4-r4 \
-  libzstd1=1.5.7-r15 \
+  libxml2-16=2.15.4-r6 \
+  libzstd1=1.6.0-r0 \
   mpdecimal=4.0.1-r7 \
-  ncurses=6.6.20261121-r0 \
-  ncurses-terminfo-base=6.6.20261121-r0 \
+  ncurses=6.6.20261128-r0 \
+  ncurses-terminfo-base=6.6.20261128-r0 \
   openssl-4.0-libcrypto=4.0.3-r8 \
   openssl-4.0-libssl=4.0.3-r8 \
-  openssl-provider-legacy-allowed=4.1.0-r0 \
-  py3-pip-wheel=26.2.2-r3 \
-  python-3.14=3.14.10_git20261118-r0 \
-  python-3.14-base=3.14.10_git20261118-r0 \
-  python-3.14-runtime=3.14.10_git20261118-r0 \
+  openssl-provider-legacy-allowed=4.1.0-r1 \
+  py3-pip-wheel=26.3-r0 \
+  python-3.14=3.14.10_git20261125-r0 \
+  python-3.14-base=3.14.10_git20261125-r0 \
+  python-3.14-runtime=3.14.10_git20261125-r0 \
   readline=8.3-r4 \
   sqlite-libs=3.54.1-r1 \
   tzdata=2026f-r1 \
@@ -184,37 +187,38 @@ awk '
     exit bad
   }' - /lib/apk/db/installed <<'LOCKED'
 apk-tools 2.14.13-r1 Q1Qsds1JQjG/DM8j2yXhl43/S1yzk=
-busybox 1.38.0-r3 Q1EJpocCHP/Q38Ix79OXIZwyt7hDA=
-ca-certificates-bundle 20261020-r0 Q1Uxft6BYfAMq8F4Gi9M7Q2XromUs=
+busybox 1.38.0-r4 Q1zF2ydFbnqG3s4WfnZQ9fUUratfI=
+ca-certificates-bundle 20261020-r1 Q1hm7OLFBVsM1J2wx9EEwekebZs2A=
 gdbm 1.26-r10 Q1E/6LbAmug2jwNlEFLG9q5m69KvY=
-glibc-2.44 2.44-r24 Q1iP3EOJxCvanI4e/54iYgB2rf/mY=
-glibc-2.44-locale-posix 2.44-r24 Q1Y4HcO4oCh15aMZ9HyRIRD8Mn+/Q=
-ld-linux-2.44 2.44-r24 Q1+QMLxa16FLTCnLg4S8ZShhyBjKQ=
+glibc-2.43-iconv-common 2.43-r38 Q1e7MHvsL7icYUI9h4K2H17A9OIlM=
+glibc-2.44 2.44-r31 Q18KCG6czZZfpP6kqI10u2fBYXw24=
+glibc-2.44-locale-posix 2.44-r31 Q19uJIHH6h+QhtYRfyeISLlf3rD5c=
+ld-linux-2.44 2.44-r31 Q197KrFuy8Udvl04qth7wro9EEgEY=
 libbrotlicommon1 1.2.1-r4 Q11xQxk9sKFQ5dbHLwKw2lOJzCDOs=
 libbrotlidec1 1.2.1-r4 Q1SQX7DYFOD83HLzK2npGUWIvAook=
 libbrotlienc1 1.2.1-r4 Q1nACWHzZ/7LFTAoLPtvenAMoG7bw=
 libbz2-1 1.0.8-r31 Q1BwblpbELTvGclK98dCqdLQrDhLM=
-libcrypt1-2.44 2.44-r24 Q1vrnr4J+kzdw/t1tRnK3fYVxORrQ=
+libcrypt1-2.44 2.44-r31 Q1gj5REvEnhY9fIbVwIAYPT5bO98Y=
 libcrypto3 3.6.5-r5 Q1h2hm3+uOInicDyzLoF7Jr1gFjcI=
-libexpat1 2.10.0-r1 Q15KIC6K0BGwqb5YE142sp7N0TmzY=
-libffi 3.8.1-r0 Q18RyIx+N60pkfekJcP2iOTsaPrVs=
+libexpat1 2.11.0-r0 Q1Tu92GsvCkbrBgVlhQtX2aw3TDkI=
+libffi 3.8.2-r0 Q1eMwqqXB4LgfutIQI1LQ1ylrCH98=
 libgcc 16.2.0-r5 Q10K15B+liHs0BK45aBs5zGYbeKiA=
 libssl3 3.6.5-r5 Q1GHcyKn4907FNKOl/nVdk1GlDxWQ=
 libstdc++ 16.2.0-r5 Q1z3gqGofF9ceQR4n9JoOVdpfI2Oc=
 libuuid 2.42.4-r3 Q1kIt1tZpX3ljrKKXJqHTfp4Jboqk=
 libxcrypt 4.5.2-r8 Q1JFLn2Ew1moZF5p1DqUqKsUoqLfg=
-libxml2-16 2.15.4-r4 Q16tJcOOwhxJwJHrVqkzGIOw439V4=
-libzstd1 1.5.7-r15 Q1Vnl2pJ5UWEQEWOAsuV6HlnwU5cA=
+libxml2-16 2.15.4-r6 Q1kCgZJrT1jOqbIcMDTF/tjyXu1cA=
+libzstd1 1.6.0-r0 Q1SibCJQOumAlCtA+JT8IQj9othhs=
 mpdecimal 4.0.1-r7 Q1tMTR2bKRjWc3PXCWkbs+jfxb8/c=
-ncurses 6.6.20261121-r0 Q1lCDk97eLPll0ebVqI1Ay5gIWAHk=
-ncurses-terminfo-base 6.6.20261121-r0 Q1qUP0p8j+FQkUrpE7kIqSrmUr7IE=
+ncurses 6.6.20261128-r0 Q1rDMiCsxHUChUt9JIwL5dddtqRDQ=
+ncurses-terminfo-base 6.6.20261128-r0 Q1joUFOyWMOLFcTeZGExA3CgPXuXE=
 openssl-4.0-libcrypto 4.0.3-r8 Q1xsqc7PMrIo4Ax/LEKUWoPaHKkzk=
 openssl-4.0-libssl 4.0.3-r8 Q1rI2Y8AG/AEGS8TEy4/LCN6qfsb4=
-openssl-provider-legacy-allowed 4.1.0-r0 Q1NKQ+uHzeWRAsocpJrWwxpo8IeiQ=
-py3-pip-wheel 26.2.2-r3 Q1EKRp0cCrPQI5CgDfxFoQeO5bs0g=
-python-3.14 3.14.10_git20261118-r0 Q1/xsuAViWscdl4M+30gqTIRcHtE8=
-python-3.14-base 3.14.10_git20261118-r0 Q1o5o+MmyF6MqfZm9hlxQOT2qN5lA=
-python-3.14-runtime 3.14.10_git20261118-r0 Q1yzpJKOnbliUBhdwyZeBQfbnfX3A=
+openssl-provider-legacy-allowed 4.1.0-r1 Q1RGmfAK6VCICNjSxFpc2v7loP5G8=
+py3-pip-wheel 26.3-r0 Q1TkwLGAcrt3/y6lR3VP3Dv2qvL1Q=
+python-3.14 3.14.10_git20261125-r0 Q1tgc84c5vR4v+mDbc5c6ywnMJGQ0=
+python-3.14-base 3.14.10_git20261125-r0 Q11f1POL9ksibeFrjJGz3xZ99+Jw8=
+python-3.14-runtime 3.14.10_git20261125-r0 Q1yJ7Go+5BE0VuTq8G4Q1UsW2UEMM=
 readline 8.3-r4 Q1dazZkNXg05/knBZb8OtveGxzA2c=
 sqlite-libs 3.54.1-r1 Q1m7HknZXDi6f4Py9vcKMUcddElB4=
 tzdata 2026f-r1 Q14bEqYw/52dsRycZuly49pYfEOew=
