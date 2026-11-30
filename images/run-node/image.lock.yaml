@@ -2,9 +2,9 @@
 apiVersion: factory.clearcutt.dev/v1alpha1
 kind: Lock
 generator: clearcutt-factory v0.4.1
-contentDigest: sha256:e93f6565f1789dd712cf9fbc976798bf400f1a3e5ee65ec10cd07be5a1089d18
+contentDigest: sha256:c265c30511e57a356e6a14cef77a1c05a98c0b35bcaa0bb7b2f05b3e675cc7d3
 inputsDigest: sha256:2c3a3bc5e4edb87bea71423100f696b3acc82d140b43d7940cfc426534947859
-sourceDateEpoch: 1795305600
+sourceDateEpoch: 1795910400
 profile:
   path: org/profile.yaml
   digest: sha256:1bb0b6d38484a7d9046da615b855dfda3a5692cb31ff2a1fb00408b943a77fe2
@@ -17,13 +17,13 @@ builder:
     digest: sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
   toolbox:
     ref: cgr.dev/chainguard/wolfi-base:latest
-    digest: sha256:be019c1c74fe69204a42c4e10bc4d886a49bf5403ffa74374ef7baa408fc9a26
+    digest: sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7
 base:
   ref: cgr.dev/chainguard/wolfi-base:latest
-  digest: sha256:be019c1c74fe69204a42c4e10bc4d886a49bf5403ffa74374ef7baa408fc9a26
+  digest: sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7
 packages:
   manager: apk
-  inputsDigest: sha256:01ab8b6287496c7fa999e2d83054f4197b7694ed3c189826ae500b9d657392af
+  inputsDigest: sha256:596412aca5a9692d17322a27f043a2a578db11c38fb6a13be568aaa33d3c740c
   repositories:
     - https://apk.cgr.dev/chainguard
   platforms:
@@ -36,9 +36,9 @@ packages:
         license: GPL-2.0-only
         repo: https://apk.cgr.dev/chainguard
       - name: busybox
-        version: 1.38.0-r3
+        version: 1.38.0-r4
         arch: x86_64
-        checksum: Q1nJ0RNPYKE/6p9+1WgdqC1lA0JnM=
+        checksum: Q1jhIRCvcJEWA3sI2roAiWE4IeUIE=
         origin: busybox
         license: GPL-2.0-only
         repo: https://apk.cgr.dev/chainguard
@@ -50,23 +50,23 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: ca-certificates-bundle
-        version: 20261020-r0
+        version: 20261020-r1
         arch: x86_64
-        checksum: Q19P7fzB945PuRaQEnzg9napiRzKE=
+        checksum: Q1KM8rfs/fuIpS1nqnIz9biSSN5L4=
         origin: ca-certificates
         license: MPL-2.0 AND MIT
         repo: https://apk.cgr.dev/chainguard
       - name: glibc-2.44
-        version: 2.44-r24
+        version: 2.44-r31
         arch: x86_64
-        checksum: Q1ucqZun4XzfAqvjin20zBOBgaczc=
+        checksum: Q1v3p6xevr11qTiy6SMBAWIdJ25lA=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
       - name: glibc-2.44-locale-posix
-        version: 2.44-r24
+        version: 2.44-r31
         arch: x86_64
-        checksum: Q1E9zOeLWihxnzPi1DiL7NaKstVTw=
+        checksum: Q1zrJFXE7fsQKnhWqhkzQI7pdFykM=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
@@ -78,9 +78,9 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: ld-linux-2.44
-        version: 2.44-r24
+        version: 2.44-r31
         arch: x86_64
-        checksum: Q1UxST265ocCUIHd0q543o+OPQ0mg=
+        checksum: Q1YrE7ScoTCm9oIxEpR6IovpP6Wcc=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
@@ -106,9 +106,9 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: libcrypt1-2.44
-        version: 2.44-r24
+        version: 2.44-r31
         arch: x86_64
-        checksum: Q1O2y7Gs/Dw03arbgFZh2022/JUoY=
+        checksum: Q1pxJ3B7bkhT+oQ41qNvFQXkX70N0=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
@@ -134,9 +134,9 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: libnghttp2-14
-        version: 1.71.0-r1
+        version: 1.71.0-r2
         arch: x86_64
-        checksum: Q1w8rC2rn3Hg9LGK6OLjZrhw/bNVA=
+        checksum: Q14CXaoIv17RGgwgI5duq7zrvtGVo=
         origin: nghttp2
         license: MIT
         repo: https://apk.cgr.dev/chainguard
@@ -190,9 +190,9 @@ packages:
         license: Apache-2.0
         repo: https://apk.cgr.dev/chainguard
       - name: openssl-provider-legacy-allowed
-        version: 4.1.0-r0
+        version: 4.1.0-r1
         arch: x86_64
-        checksum: Q1K5CR6PVd/wWU++lG1SG1MRrQkJA=
+        checksum: Q1MJbi7jyRBoS1VddlE1o/2DO4hEg=
         origin: openssl-provider-legacy-allowed
         license: Apache-2.0
         repo: https://apk.cgr.dev/chainguard
@@ -240,9 +240,9 @@ packages:
         license: GPL-2.0-only
         repo: https://apk.cgr.dev/chainguard
       - name: busybox
-        version: 1.38.0-r3
+        version: 1.38.0-r4
         arch: aarch64
-        checksum: Q1EJpocCHP/Q38Ix79OXIZwyt7hDA=
+        checksum: Q1zF2ydFbnqG3s4WfnZQ9fUUratfI=
         origin: busybox
         license: GPL-2.0-only
         repo: https://apk.cgr.dev/chainguard
@@ -254,23 +254,23 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: ca-certificates-bundle
-        version: 20261020-r0
+        version: 20261020-r1
         arch: aarch64
-        checksum: Q1Uxft6BYfAMq8F4Gi9M7Q2XromUs=
+        checksum: Q1hm7OLFBVsM1J2wx9EEwekebZs2A=
         origin: ca-certificates
         license: MPL-2.0 AND MIT
         repo: https://apk.cgr.dev/chainguard
       - name: glibc-2.44
-        version: 2.44-r24
+        version: 2.44-r31
         arch: aarch64
-        checksum: Q1iP3EOJxCvanI4e/54iYgB2rf/mY=
+        checksum: Q18KCG6czZZfpP6kqI10u2fBYXw24=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
       - name: glibc-2.44-locale-posix
-        version: 2.44-r24
+        version: 2.44-r31
         arch: aarch64
-        checksum: Q1Y4HcO4oCh15aMZ9HyRIRD8Mn+/Q=
+        checksum: Q19uJIHH6h+QhtYRfyeISLlf3rD5c=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
@@ -282,9 +282,9 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: ld-linux-2.44
-        version: 2.44-r24
+        version: 2.44-r31
         arch: aarch64
-        checksum: Q1+QMLxa16FLTCnLg4S8ZShhyBjKQ=
+        checksum: Q197KrFuy8Udvl04qth7wro9EEgEY=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
@@ -310,9 +310,9 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: libcrypt1-2.44
-        version: 2.44-r24
+        version: 2.44-r31
         arch: aarch64
-        checksum: Q1vrnr4J+kzdw/t1tRnK3fYVxORrQ=
+        checksum: Q1gj5REvEnhY9fIbVwIAYPT5bO98Y=
         origin: glibc-2.44
         license: LGPL-2.1-or-later
         repo: https://apk.cgr.dev/chainguard
@@ -338,9 +338,9 @@ packages:
         license: MIT
         repo: https://apk.cgr.dev/chainguard
       - name: libnghttp2-14
-        version: 1.71.0-r1
+        version: 1.71.0-r2
         arch: aarch64
-        checksum: Q1/fRIIPwt37FvzVPajfF38m+3rP0=
+        checksum: Q1art4MPRDt9ckOqmKqqG5WHDCws8=
         origin: nghttp2
         license: MIT
         repo: https://apk.cgr.dev/chainguard
@@ -394,9 +394,9 @@ packages:
         license: Apache-2.0
         repo: https://apk.cgr.dev/chainguard
       - name: openssl-provider-legacy-allowed
-        version: 4.1.0-r0
+        version: 4.1.0-r1
         arch: aarch64
-        checksum: Q1NKQ+uHzeWRAsocpJrWwxpo8IeiQ=
+        checksum: Q1RGmfAK6VCICNjSxFpc2v7loP5G8=
         origin: openssl-provider-legacy-allowed
         license: Apache-2.0
         repo: https://apk.cgr.dev/chainguard
