@@ -7,14 +7,14 @@
 # (moby/buildkit:v0.33.1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea):
 #   buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
 #     --opt platform=linux/amd64,linux/arm64 \
-#     --opt build-arg:SOURCE_DATE_EPOCH=1796515200 \
+#     --opt build-arg:SOURCE_DATE_EPOCH=1797120000 \
 #     --output type=oci,dest=image.tar,rewrite-timestamp=true
 # from a context staged with `clearcutt-factory render --context-dir`.
 
 ARG TARGETARCH
 
 # ---- image ----
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS packages-amd64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b AS packages-amd64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
@@ -23,25 +23,26 @@ apk add --no-cache --repositories-file /dev/null \
   apk-tools=2.14.13-r1 \
   busybox=1.38.0-r4 \
   ca-certificates-bundle=20261118-r0 \
-  glibc-2.44=2.44-r32 \
-  glibc-2.44-locale-posix=2.44-r32 \
-  ld-linux-2.44=2.44-r32 \
+  glibc-2.44=2.44-r35 \
+  glibc-2.44-locale-posix=2.44-r35 \
+  ld-linux-2.44=2.44-r35 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
-  libcrypt1-2.44=2.44-r32 \
+  libcrypt1-2.44=2.44-r35 \
   libcrypto3=3.6.5-r5 \
   libgcc=16.2.0-r5 \
   libssl3=3.6.5-r5 \
   libxcrypt=4.5.2-r8 \
-  openssl-4.0-libcrypto=4.0.4-r0 \
-  openssl-4.0-libssl=4.0.4-r0 \
+  openssl-4.0-libcrypto=4.0.4-r4 \
+  openssl-4.0-libssl=4.0.4-r4 \
   openssl-provider-legacy-allowed=4.1.1-r0 \
   tzdata=2026f-r1 \
   wolfi-base=1-r8 \
   wolfi-baselayout=20230201-r31 \
   wolfi-keys=1-r15 \
-  zlib=1.4-r0
+  wolfi-openssl-cbom=1-r0 \
+  zlib=1.4-r1
 rm -f /var/cache/ldconfig/aux-cache
 # every package must be the build the lock pins (apk's database records
 # each one's APKINDEX checksum)
@@ -62,29 +63,30 @@ awk '
 apk-tools 2.14.13-r1 Q14YF4Kelxu3Rgq9+JxTy+N61oS/I=
 busybox 1.38.0-r4 Q1jhIRCvcJEWA3sI2roAiWE4IeUIE=
 ca-certificates-bundle 20261118-r0 Q1MBPRPk9vWcZci2HFWoBf5wFjCng=
-glibc-2.44 2.44-r32 Q1BXJo0T0t1fVL3k1xfiHbKhBTcm4=
-glibc-2.44-locale-posix 2.44-r32 Q1UmV0jyUF98dQy41NWxziV4kdjHM=
-ld-linux-2.44 2.44-r32 Q1I0XVpPZkgLFBfF8JJBYKJ2eWiq8=
+glibc-2.44 2.44-r35 Q1BrVqcdjq02w+QquK/QAZbOJE5XA=
+glibc-2.44-locale-posix 2.44-r35 Q1AErg4FkozflpR+/JpK2I6+632l8=
+ld-linux-2.44 2.44-r35 Q1HnreEpw7a9/URK2IMhNkDq5W2Nk=
 libbrotlicommon1 1.2.1-r4 Q1COZSrx/FvfYz7P8A5i8Efk+Te4Y=
 libbrotlidec1 1.2.1-r4 Q1ytpxBJMhBm3PQEnszbJfHgljQDg=
 libbrotlienc1 1.2.1-r4 Q1WvMjqhPxtupIzptfF5isxhh/qs8=
-libcrypt1-2.44 2.44-r32 Q1et7HiMME1q10JdM0++a5/axeVwI=
+libcrypt1-2.44 2.44-r35 Q1zJdmudhtH8Lg4JXCfYYnALwzVsY=
 libcrypto3 3.6.5-r5 Q12JONrpXfu8gu2IlmYlARH09n4hc=
 libgcc 16.2.0-r5 Q1u+PM7EtOrS8BQarHdsB57bgL/qo=
 libssl3 3.6.5-r5 Q1Lfx+Bfr91VnKL7aK8HQ9fL9pG98=
 libxcrypt 4.5.2-r8 Q1+8LswRqfx4C6qb8NnOfwhjKSNWc=
-openssl-4.0-libcrypto 4.0.4-r0 Q1AQ1Av871+Wckmh86XK5imayowws=
-openssl-4.0-libssl 4.0.4-r0 Q1VSzyp6rtsXvK7leYY6TH1jLu9js=
+openssl-4.0-libcrypto 4.0.4-r4 Q1WR2Ygk6z5SLQPgnJ2he+SZ7vPiA=
+openssl-4.0-libssl 4.0.4-r4 Q1+N0HDA5Z262OGR6tNl6b6eDr9Pc=
 openssl-provider-legacy-allowed 4.1.1-r0 Q1WdZCWO7E7SQG4j/CsoqY3SjVpO8=
 tzdata 2026f-r1 Q1cdrGv6s+qn9lI+45Ryun/zMCgk8=
 wolfi-base 1-r8 Q1egnVthiILKJnfZ8GWxkmDaHFEKI=
 wolfi-baselayout 20230201-r31 Q1W4ff78hzbtDn6J9JJRRwbjKmKR4=
 wolfi-keys 1-r15 Q1dz4m11I3b0s52KsG8H0Pvn2onxo=
-zlib 1.4-r0 Q1qVwTiCkkizmeQd8KP04a2CqR+38=
+wolfi-openssl-cbom 1-r0 Q1E4Zw2alPpKZqEHDiyWb+QDzOBCA=
+zlib 1.4-r1 Q1DLtqwoDyfSo16JEZfg3cc7WZobk=
 LOCKED
 FACTORY_EOF
 
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS packages-arm64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b AS packages-arm64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
@@ -93,25 +95,26 @@ apk add --no-cache --repositories-file /dev/null \
   apk-tools=2.14.13-r1 \
   busybox=1.38.0-r4 \
   ca-certificates-bundle=20261118-r0 \
-  glibc-2.44=2.44-r32 \
-  glibc-2.44-locale-posix=2.44-r32 \
-  ld-linux-2.44=2.44-r32 \
+  glibc-2.44=2.44-r35 \
+  glibc-2.44-locale-posix=2.44-r35 \
+  ld-linux-2.44=2.44-r35 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
-  libcrypt1-2.44=2.44-r32 \
+  libcrypt1-2.44=2.44-r35 \
   libcrypto3=3.6.5-r5 \
   libgcc=16.2.0-r5 \
   libssl3=3.6.5-r5 \
   libxcrypt=4.5.2-r8 \
-  openssl-4.0-libcrypto=4.0.4-r0 \
-  openssl-4.0-libssl=4.0.4-r0 \
+  openssl-4.0-libcrypto=4.0.4-r4 \
+  openssl-4.0-libssl=4.0.4-r4 \
   openssl-provider-legacy-allowed=4.1.1-r0 \
   tzdata=2026f-r1 \
   wolfi-base=1-r8 \
   wolfi-baselayout=20230201-r31 \
   wolfi-keys=1-r15 \
-  zlib=1.4-r0
+  wolfi-openssl-cbom=1-r0 \
+  zlib=1.4-r1
 rm -f /var/cache/ldconfig/aux-cache
 # every package must be the build the lock pins (apk's database records
 # each one's APKINDEX checksum)
@@ -132,25 +135,26 @@ awk '
 apk-tools 2.14.13-r1 Q1Qsds1JQjG/DM8j2yXhl43/S1yzk=
 busybox 1.38.0-r4 Q1zF2ydFbnqG3s4WfnZQ9fUUratfI=
 ca-certificates-bundle 20261118-r0 Q1Ck5zIcB9TB4TLDRMUYW1vUXaeCY=
-glibc-2.44 2.44-r32 Q1SHMf1A0zoXTMLsejXNc31WgVTRY=
-glibc-2.44-locale-posix 2.44-r32 Q1Y5Ns0nadgpTWTCuhe7APpadkvPI=
-ld-linux-2.44 2.44-r32 Q1wuBzVdaCcK0za9njCZJupTPAJXY=
+glibc-2.44 2.44-r35 Q1HafbRxMuhSTybiX9K9C70qpwn7k=
+glibc-2.44-locale-posix 2.44-r35 Q1bJwqLnLSvfAb1ZQO38znoVV4Kmg=
+ld-linux-2.44 2.44-r35 Q1cvm5dKT6srIgNWU7HccS/MNiDew=
 libbrotlicommon1 1.2.1-r4 Q11xQxk9sKFQ5dbHLwKw2lOJzCDOs=
 libbrotlidec1 1.2.1-r4 Q1SQX7DYFOD83HLzK2npGUWIvAook=
 libbrotlienc1 1.2.1-r4 Q1nACWHzZ/7LFTAoLPtvenAMoG7bw=
-libcrypt1-2.44 2.44-r32 Q1yqqh2yC71Uz+hG1lVGnot7SyGso=
+libcrypt1-2.44 2.44-r35 Q1xH7Y0o72zT6w897Cf18D0Js8mDE=
 libcrypto3 3.6.5-r5 Q1h2hm3+uOInicDyzLoF7Jr1gFjcI=
 libgcc 16.2.0-r5 Q10K15B+liHs0BK45aBs5zGYbeKiA=
 libssl3 3.6.5-r5 Q1GHcyKn4907FNKOl/nVdk1GlDxWQ=
 libxcrypt 4.5.2-r8 Q1JFLn2Ew1moZF5p1DqUqKsUoqLfg=
-openssl-4.0-libcrypto 4.0.4-r0 Q1k5kUlKIz/MKmYnCp8H5Z+XHkXto=
-openssl-4.0-libssl 4.0.4-r0 Q1QImuH1Dsf+DtuKCEDvEXmfQDROQ=
+openssl-4.0-libcrypto 4.0.4-r4 Q1Xr8QrMWZCGq338OkExyayTvWh94=
+openssl-4.0-libssl 4.0.4-r4 Q160VFtn/l78O8cqwDBsLFZgemIKQ=
 openssl-provider-legacy-allowed 4.1.1-r0 Q101hMCweu7txqbwwoBSdB2tCnp80=
 tzdata 2026f-r1 Q14bEqYw/52dsRycZuly49pYfEOew=
 wolfi-base 1-r8 Q1DCOggJlC+msh7Y9c30stS/DPdeM=
 wolfi-baselayout 20230201-r31 Q1rRT/lrbBVxEZdhyr2qqt3S8ghjc=
 wolfi-keys 1-r15 Q1OlBJsfxd9QYjm1YCQs8oiR1TNi4=
-zlib 1.4-r0 Q1WpQ7drOHLheIjK3ZkGHXioNlrKg=
+wolfi-openssl-cbom 1-r0 Q1Yk0uNxobE5e8qe4IqKhPd+IroLU=
+zlib 1.4-r1 Q1IYO5a7rTXI19q/SLBtsQUfZ8v/s=
 LOCKED
 FACTORY_EOF
 
