@@ -7,58 +7,62 @@
 # (moby/buildkit:v0.33.1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea):
 #   buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
 #     --opt platform=linux/amd64,linux/arm64 \
-#     --opt build-arg:SOURCE_DATE_EPOCH=1797120000 \
+#     --opt build-arg:SOURCE_DATE_EPOCH=1797724800 \
 #     --output type=oci,dest=image.tar,rewrite-timestamp=true
 # from a context staged with `clearcutt-factory render --context-dir`.
 
 ARG TARGETARCH
 
 # ---- image ----
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b AS packages-amd64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:08fde33c72c0d405d41a7176291e445d12572ce9adc8fe494aa0be6e92f826a5 AS packages-amd64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
 apk add --no-cache --repositories-file /dev/null \
   --repository https://apk.cgr.dev/chainguard \
+  PQC-MLDSA=1-r0 \
+  PQC-MLKEM=1-r0 \
+  PQC-RFC-10024=1-r0 \
+  PQC-SLHDSA=1-r0 \
   apk-tools=2.14.13-r1 \
   busybox=1.38.0-r4 \
   ca-certificates-bundle=20261118-r0 \
   cyrus-sasl-heimdal-libs=2.1.28-r59 \
   gdbm=1.26-r10 \
   git=2.56.1-r4 \
-  glibc-2.43-iconv-common=2.43-r41 \
-  glibc-2.44=2.44-r35 \
-  glibc-2.44-locale-posix=2.44-r35 \
+  glibc-2.43-iconv-common=2.43-r44 \
+  glibc-2.44=2.44-r38 \
+  glibc-2.44-locale-posix=2.44-r38 \
   go-1.27=1.27.5-r0 \
-  heimdal-libs=7.8.0-r56 \
+  heimdal-libs=7.9.0-r0 \
   keyutils-libs=1.6.3-r42 \
   krb5-conf=1.0-r11 \
-  krb5-libs=1.22.3-r0 \
-  ld-linux-2.44=2.44-r35 \
+  krb5-libs=1.22.5-r0 \
+  ld-linux-2.44=2.44-r38 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
   libcom_err=1.47.4-r6 \
-  libcrypt1-2.44=2.44-r35 \
+  libcrypt1-2.44=2.44-r38 \
   libcurl-openssl4=8.24.0-r0 \
   libexpat1=2.11.0-r0 \
   libgcc=16.2.0-r5 \
   libidn2=2.3.8-r13 \
   libldap-2.7=2.7.2-r2 \
   libnghttp2-14=1.71.0-r2 \
-  libpcre2-8-0=10.49-r4 \
+  libpcre2-8-0=10.50-r0 \
   libpsl=0.23.3-r5 \
   libunistring=1.5-r1 \
   libverto=0.3.2-r12 \
   libxcrypt=4.5.2-r8 \
   lmdb=0.9.35-r4 \
-  ncurses=6.6.20261212-r0 \
-  ncurses-terminfo-base=6.6.20261212-r0 \
-  nghttp3=1.19.0-r1 \
-  ngtcp2=1.26.0-r1 \
-  openssl-4.0-libcrypto=4.0.4-r4 \
-  openssl-4.0-libssl=4.0.4-r4 \
-  openssl-provider-legacy-allowed=4.1.1-r0 \
+  ncurses=6.6.20261219-r0 \
+  ncurses-terminfo-base=6.6.20261219-r0 \
+  nghttp3=1.20.0-r0 \
+  ngtcp2=1.27.0-r0 \
+  openssl-4.0-libcrypto=4.0.4-r6 \
+  openssl-4.0-libssl=4.0.4-r6 \
+  openssl-provider-legacy-allowed=4.1.1-r1 \
   readline=8.3-r4 \
   sqlite-libs=3.55.0-r0 \
   wolfi-base=1-r8 \
@@ -83,45 +87,49 @@ awk '
     }
     exit bad
   }' - /lib/apk/db/installed <<'LOCKED'
+PQC-MLDSA 1-r0 Q1q258WxARLrRuaevYQHSWnYmartM=
+PQC-MLKEM 1-r0 Q1SqDvOUqXV8nKihqSWZfDoodOZMM=
+PQC-RFC-10024 1-r0 Q1WosDjTKP9tpzyALkwzapBfYWCII=
+PQC-SLHDSA 1-r0 Q1WMTW5EOQhBR1ZKp3QRl/u3yyMIo=
 apk-tools 2.14.13-r1 Q14YF4Kelxu3Rgq9+JxTy+N61oS/I=
 busybox 1.38.0-r4 Q1jhIRCvcJEWA3sI2roAiWE4IeUIE=
 ca-certificates-bundle 20261118-r0 Q1MBPRPk9vWcZci2HFWoBf5wFjCng=
 cyrus-sasl-heimdal-libs 2.1.28-r59 Q1rh9HGdPy3nJW++aq0OyVHHKI06M=
 gdbm 1.26-r10 Q1Hz3RQwsMF42oY6/XdR+cvuPvaaI=
 git 2.56.1-r4 Q1tZYiibeN3SjqmAmdaQ/2cB1VSrE=
-glibc-2.43-iconv-common 2.43-r41 Q1eqO2TZ1jIP3FdXGis8PJyO6nVeY=
-glibc-2.44 2.44-r35 Q1BrVqcdjq02w+QquK/QAZbOJE5XA=
-glibc-2.44-locale-posix 2.44-r35 Q1AErg4FkozflpR+/JpK2I6+632l8=
+glibc-2.43-iconv-common 2.43-r44 Q1Fz8EA+gB2D+SBGPzlsU6CUTvyE8=
+glibc-2.44 2.44-r38 Q1gaASE+pxPFLYin/D1l/hxcteDZ0=
+glibc-2.44-locale-posix 2.44-r38 Q1DwDN9G8IvoyPE87kgRQUOeK9B8k=
 go-1.27 1.27.5-r0 Q1VUhy98mHBhflIGG0Ahxlz4E33mY=
-heimdal-libs 7.8.0-r56 Q1wjmrT+3LZTb2L2iFASw9ZvIYiPA=
+heimdal-libs 7.9.0-r0 Q1VbTuN/YGLY06dnpkqxx8ahxH8k0=
 keyutils-libs 1.6.3-r42 Q10DM+xQxL2O4Z3iC3LyBdoQ14+r8=
 krb5-conf 1.0-r11 Q18f9GxZPetKJXrDOcT2iLdg5BzuE=
-krb5-libs 1.22.3-r0 Q1K2OseD9t6ppqlc+tsS42nAht2aU=
-ld-linux-2.44 2.44-r35 Q1HnreEpw7a9/URK2IMhNkDq5W2Nk=
+krb5-libs 1.22.5-r0 Q1LNNcEeY/Losen2fe/2M7Vf7O0wA=
+ld-linux-2.44 2.44-r38 Q1gixSvrxQs27qaDIrc5h+pDaKPr4=
 libbrotlicommon1 1.2.1-r4 Q1COZSrx/FvfYz7P8A5i8Efk+Te4Y=
 libbrotlidec1 1.2.1-r4 Q1ytpxBJMhBm3PQEnszbJfHgljQDg=
 libbrotlienc1 1.2.1-r4 Q1WvMjqhPxtupIzptfF5isxhh/qs8=
 libcom_err 1.47.4-r6 Q1/yoa0joe1pXpX9oFTGRgmi6hh4o=
-libcrypt1-2.44 2.44-r35 Q1zJdmudhtH8Lg4JXCfYYnALwzVsY=
+libcrypt1-2.44 2.44-r38 Q1+5s+/nw1Ajkq4aDbekL/p1LWJgo=
 libcurl-openssl4 8.24.0-r0 Q11UVnp2N4c+js3E2M/nPH12+KloI=
 libexpat1 2.11.0-r0 Q1YR60Aw/s1ECvDNZYjbEjGjqKKzY=
 libgcc 16.2.0-r5 Q1u+PM7EtOrS8BQarHdsB57bgL/qo=
 libidn2 2.3.8-r13 Q1gjl6vWNRQmDX+pVQhfbW6+jaEEc=
 libldap-2.7 2.7.2-r2 Q15ArS5NqFQay23gPQLdishdUwf3o=
 libnghttp2-14 1.71.0-r2 Q14CXaoIv17RGgwgI5duq7zrvtGVo=
-libpcre2-8-0 10.49-r4 Q1ds8ooI2rBCDqjisfO94TtHS778c=
+libpcre2-8-0 10.50-r0 Q1ahVr86JNW+adHt2jFA2Kah79RPw=
 libpsl 0.23.3-r5 Q1Z084/NImz12lW2cDE0J8Td/nF0M=
 libunistring 1.5-r1 Q1ITPXAQdU5ZfC8KgPek0LjjYlbF0=
 libverto 0.3.2-r12 Q1KNID1C2fJqlKrkU5cmw3UX3tPDs=
 libxcrypt 4.5.2-r8 Q1+8LswRqfx4C6qb8NnOfwhjKSNWc=
 lmdb 0.9.35-r4 Q1hBLhu7z4mw5W6qii8nXpwBkgcf4=
-ncurses 6.6.20261212-r0 Q1XcMACdjzQsVGgB3IS6OwKw8T+NM=
-ncurses-terminfo-base 6.6.20261212-r0 Q1lb5eCOYQkLk/9rdi2/NKsrx3Vdk=
-nghttp3 1.19.0-r1 Q1+CZxjy7NZIRtKwmzA0Nzpy5MiMM=
-ngtcp2 1.26.0-r1 Q1rBse3AoMURTB9bK4Bdw37HO9N48=
-openssl-4.0-libcrypto 4.0.4-r4 Q1WR2Ygk6z5SLQPgnJ2he+SZ7vPiA=
-openssl-4.0-libssl 4.0.4-r4 Q1+N0HDA5Z262OGR6tNl6b6eDr9Pc=
-openssl-provider-legacy-allowed 4.1.1-r0 Q1WdZCWO7E7SQG4j/CsoqY3SjVpO8=
+ncurses 6.6.20261219-r0 Q1IEsTN/XKwMJmdGaz1GVFIEs/skw=
+ncurses-terminfo-base 6.6.20261219-r0 Q1J9+8Vg9A5seEXS5NlscIkHWZ9Tw=
+nghttp3 1.20.0-r0 Q1ZnhbbmCVZ8MbuCzJIFNe1E2e68U=
+ngtcp2 1.27.0-r0 Q1zdQ0CRzzyjDCmjWQOZLG2BEQKZw=
+openssl-4.0-libcrypto 4.0.4-r6 Q1M7lzqs+Gp9XQnZ8nfY6bCd7W4z8=
+openssl-4.0-libssl 4.0.4-r6 Q1ALxpzkgUlIEyAPXj/qqle4zMpyQ=
+openssl-provider-legacy-allowed 4.1.1-r1 Q1ymOby+K9RuPqREadHaZbmivjQTU=
 readline 8.3-r4 Q1Z5EWC+40vbRsYCdaRSCguzdKdfo=
 sqlite-libs 3.55.0-r0 Q1+6G6OV3yVffVgMzfnQzNXGZcpKU=
 wolfi-base 1-r8 Q1egnVthiILKJnfZ8GWxkmDaHFEKI=
@@ -132,51 +140,55 @@ zlib 1.4-r1 Q1DLtqwoDyfSo16JEZfg3cc7WZobk=
 LOCKED
 FACTORY_EOF
 
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b AS packages-arm64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:08fde33c72c0d405d41a7176291e445d12572ce9adc8fe494aa0be6e92f826a5 AS packages-arm64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
 apk add --no-cache --repositories-file /dev/null \
   --repository https://apk.cgr.dev/chainguard \
+  PQC-MLDSA=1-r0 \
+  PQC-MLKEM=1-r0 \
+  PQC-RFC-10024=1-r0 \
+  PQC-SLHDSA=1-r0 \
   apk-tools=2.14.13-r1 \
   busybox=1.38.0-r4 \
   ca-certificates-bundle=20261118-r0 \
   cyrus-sasl-heimdal-libs=2.1.28-r59 \
   gdbm=1.26-r10 \
   git=2.56.1-r4 \
-  glibc-2.43-iconv-common=2.43-r41 \
-  glibc-2.44=2.44-r35 \
-  glibc-2.44-locale-posix=2.44-r35 \
+  glibc-2.43-iconv-common=2.43-r44 \
+  glibc-2.44=2.44-r38 \
+  glibc-2.44-locale-posix=2.44-r38 \
   go-1.27=1.27.5-r0 \
-  heimdal-libs=7.8.0-r56 \
+  heimdal-libs=7.9.0-r0 \
   keyutils-libs=1.6.3-r42 \
   krb5-conf=1.0-r11 \
-  krb5-libs=1.22.3-r0 \
-  ld-linux-2.44=2.44-r35 \
+  krb5-libs=1.22.5-r0 \
+  ld-linux-2.44=2.44-r38 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
   libcom_err=1.47.4-r6 \
-  libcrypt1-2.44=2.44-r35 \
+  libcrypt1-2.44=2.44-r38 \
   libcurl-openssl4=8.24.0-r0 \
   libexpat1=2.11.0-r0 \
   libgcc=16.2.0-r5 \
   libidn2=2.3.8-r13 \
   libldap-2.7=2.7.2-r2 \
   libnghttp2-14=1.71.0-r2 \
-  libpcre2-8-0=10.49-r4 \
+  libpcre2-8-0=10.50-r0 \
   libpsl=0.23.3-r5 \
   libunistring=1.5-r1 \
   libverto=0.3.2-r12 \
   libxcrypt=4.5.2-r8 \
   lmdb=0.9.35-r4 \
-  ncurses=6.6.20261212-r0 \
-  ncurses-terminfo-base=6.6.20261212-r0 \
-  nghttp3=1.19.0-r1 \
-  ngtcp2=1.26.0-r1 \
-  openssl-4.0-libcrypto=4.0.4-r4 \
-  openssl-4.0-libssl=4.0.4-r4 \
-  openssl-provider-legacy-allowed=4.1.1-r0 \
+  ncurses=6.6.20261219-r0 \
+  ncurses-terminfo-base=6.6.20261219-r0 \
+  nghttp3=1.20.0-r0 \
+  ngtcp2=1.27.0-r0 \
+  openssl-4.0-libcrypto=4.0.4-r6 \
+  openssl-4.0-libssl=4.0.4-r6 \
+  openssl-provider-legacy-allowed=4.1.1-r1 \
   readline=8.3-r4 \
   sqlite-libs=3.55.0-r0 \
   wolfi-base=1-r8 \
@@ -201,45 +213,49 @@ awk '
     }
     exit bad
   }' - /lib/apk/db/installed <<'LOCKED'
+PQC-MLDSA 1-r0 Q1amyrAOXoojnZ9v3XH2wpiX8OX6E=
+PQC-MLKEM 1-r0 Q1319cIeSgbDtICG0AXoWnUIcH3cs=
+PQC-RFC-10024 1-r0 Q1NkKkMORuifSc2UKszLEMvGJaP3o=
+PQC-SLHDSA 1-r0 Q1so6uCKyEb7u+03OQmGqNsso1m1Y=
 apk-tools 2.14.13-r1 Q1Qsds1JQjG/DM8j2yXhl43/S1yzk=
 busybox 1.38.0-r4 Q1zF2ydFbnqG3s4WfnZQ9fUUratfI=
 ca-certificates-bundle 20261118-r0 Q1Ck5zIcB9TB4TLDRMUYW1vUXaeCY=
 cyrus-sasl-heimdal-libs 2.1.28-r59 Q1KCso8E3ZUpQJKS4geI+6E6czvZU=
 gdbm 1.26-r10 Q1E/6LbAmug2jwNlEFLG9q5m69KvY=
 git 2.56.1-r4 Q1YiMmNiHNM7ffIG3vWD0HNESMEN4=
-glibc-2.43-iconv-common 2.43-r41 Q1laVWKNoHgCQKszPyEomiZ7Ro/lI=
-glibc-2.44 2.44-r35 Q1HafbRxMuhSTybiX9K9C70qpwn7k=
-glibc-2.44-locale-posix 2.44-r35 Q1bJwqLnLSvfAb1ZQO38znoVV4Kmg=
+glibc-2.43-iconv-common 2.43-r44 Q1jQYPSTN53F+YRQt6AJhd1KSHoGY=
+glibc-2.44 2.44-r38 Q1gEsNhlII4u3cyPq8nEhxcnwTgmk=
+glibc-2.44-locale-posix 2.44-r38 Q1U1EBBShyP9scHLVfPG/tQvr+Cgc=
 go-1.27 1.27.5-r0 Q1UpzmfXlusptTGyJCenN2VNIPEbw=
-heimdal-libs 7.8.0-r56 Q1HHbLnSSfTpM2vc1lYTlxn/78Q5E=
+heimdal-libs 7.9.0-r0 Q1296zNt6wbBK+mwg4ZARLzCaw8gg=
 keyutils-libs 1.6.3-r42 Q1ptzJn7th97nRGLngEuMKJFXdfFo=
 krb5-conf 1.0-r11 Q1VyrdqjK2xZ0P2c8/2ZAH5fKfT3k=
-krb5-libs 1.22.3-r0 Q1ko03jDPP07yS8magpU7XTIWx0ow=
-ld-linux-2.44 2.44-r35 Q1cvm5dKT6srIgNWU7HccS/MNiDew=
+krb5-libs 1.22.5-r0 Q1VVlTiDboQ9R39MVd6BA8ThYfEiM=
+ld-linux-2.44 2.44-r38 Q1u8cq2pM042OGMtbOHaWwbZWOcZI=
 libbrotlicommon1 1.2.1-r4 Q11xQxk9sKFQ5dbHLwKw2lOJzCDOs=
 libbrotlidec1 1.2.1-r4 Q1SQX7DYFOD83HLzK2npGUWIvAook=
 libbrotlienc1 1.2.1-r4 Q1nACWHzZ/7LFTAoLPtvenAMoG7bw=
 libcom_err 1.47.4-r6 Q1cDlGBtp3ynKPeUayCldWiJSHrvA=
-libcrypt1-2.44 2.44-r35 Q1xH7Y0o72zT6w897Cf18D0Js8mDE=
+libcrypt1-2.44 2.44-r38 Q15nEErItMs9FUlAYkJRGCKMKAVEQ=
 libcurl-openssl4 8.24.0-r0 Q1tXpiuf6aOHfiRBa4Y/fn+x4W3hI=
 libexpat1 2.11.0-r0 Q1Tu92GsvCkbrBgVlhQtX2aw3TDkI=
 libgcc 16.2.0-r5 Q10K15B+liHs0BK45aBs5zGYbeKiA=
 libidn2 2.3.8-r13 Q1rjLCADYvMNJYTnY5EzA/7m6/PWg=
 libldap-2.7 2.7.2-r2 Q1QkrIPHuJz24LhYHkUgJjCMNV5q0=
 libnghttp2-14 1.71.0-r2 Q1art4MPRDt9ckOqmKqqG5WHDCws8=
-libpcre2-8-0 10.49-r4 Q1Ed2JHz3wGDlUhujnu89nDuSkhQg=
+libpcre2-8-0 10.50-r0 Q1SGMYtfzCreoP7f1g89JzXfzQYZo=
 libpsl 0.23.3-r5 Q1mkGYdeNkBNmC3U2SSrdWIDQVKqQ=
 libunistring 1.5-r1 Q1QQMUA63ULZGBpWhNpunJEfufBeI=
 libverto 0.3.2-r12 Q1q7fTZxfR8kGE9AgRaxdtcDexi58=
 libxcrypt 4.5.2-r8 Q1JFLn2Ew1moZF5p1DqUqKsUoqLfg=
 lmdb 0.9.35-r4 Q1PNo7ZcRxmuik+yiZiJAuwQ4zpHM=
-ncurses 6.6.20261212-r0 Q15z0TLTTO1Sdv1YojR8ABnU0zKSo=
-ncurses-terminfo-base 6.6.20261212-r0 Q1woo97Z0r9IQvCOMfWnWYl45UP+g=
-nghttp3 1.19.0-r1 Q1wivoM1HurmpuAOANFDf9r06gdR0=
-ngtcp2 1.26.0-r1 Q1s8EdB4eNQVO/deJVI6M57kyhATk=
-openssl-4.0-libcrypto 4.0.4-r4 Q1Xr8QrMWZCGq338OkExyayTvWh94=
-openssl-4.0-libssl 4.0.4-r4 Q160VFtn/l78O8cqwDBsLFZgemIKQ=
-openssl-provider-legacy-allowed 4.1.1-r0 Q101hMCweu7txqbwwoBSdB2tCnp80=
+ncurses 6.6.20261219-r0 Q18/1mMy8BFbsBcEtICxDzKX/ChXw=
+ncurses-terminfo-base 6.6.20261219-r0 Q1uXjs8c+Gzx8VCx4cTLHfyP8InZo=
+nghttp3 1.20.0-r0 Q13E50BaWFzRCOmFFI33H+Mk2dufs=
+ngtcp2 1.27.0-r0 Q1T5kA2IVVSEM9U8u6r2RL0pevfRg=
+openssl-4.0-libcrypto 4.0.4-r6 Q11wBQdTrZSCjttaeSVfgysAxxmg0=
+openssl-4.0-libssl 4.0.4-r6 Q1IfWeCoks+/1GcEss0mOnmMKfwN8=
+openssl-provider-legacy-allowed 4.1.1-r1 Q1EKQSst7qolTsftHOcvI2z29Ikks=
 readline 8.3-r4 Q1dazZkNXg05/knBZb8OtveGxzA2c=
 sqlite-libs 3.55.0-r0 Q1VFBGO2sRpPE20nUw0x1agBW2l7I=
 wolfi-base 1-r8 Q1DCOggJlC+msh7Y9c30stS/DPdeM=
