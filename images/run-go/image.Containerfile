@@ -7,14 +7,14 @@
 # (moby/buildkit:v0.33.1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea):
 #   buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
 #     --opt platform=linux/amd64,linux/arm64 \
-#     --opt build-arg:SOURCE_DATE_EPOCH=1797724800 \
+#     --opt build-arg:SOURCE_DATE_EPOCH=1798329600 \
 #     --output type=oci,dest=image.tar,rewrite-timestamp=true
 # from a context staged with `clearcutt-factory render --context-dir`.
 
 ARG TARGETARCH
 
 # ---- image ----
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:08fde33c72c0d405d41a7176291e445d12572ce9adc8fe494aa0be6e92f826a5 AS packages-amd64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc AS packages-amd64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
@@ -27,19 +27,19 @@ apk add --no-cache --repositories-file /dev/null \
   apk-tools=2.14.13-r1 \
   busybox=1.38.0-r4 \
   ca-certificates-bundle=20261118-r0 \
-  glibc-2.44=2.44-r38 \
-  glibc-2.44-locale-posix=2.44-r38 \
-  ld-linux-2.44=2.44-r38 \
+  glibc-2.44=2.44-r39 \
+  glibc-2.44-locale-posix=2.44-r39 \
+  ld-linux-2.44=2.44-r39 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
-  libcrypt1-2.44=2.44-r38 \
+  libcrypt1-2.44=2.44-r39 \
   libcrypto3=3.6.5-r5 \
   libgcc=16.2.0-r5 \
   libssl3=3.6.5-r5 \
   libxcrypt=4.5.2-r8 \
-  openssl-4.0-libcrypto=4.0.4-r6 \
-  openssl-4.0-libssl=4.0.4-r6 \
+  openssl-4.0-libcrypto=4.0.5_git20261222-r0 \
+  openssl-4.0-libssl=4.0.5_git20261222-r0 \
   openssl-provider-legacy-allowed=4.1.1-r1 \
   tzdata=2026f-r1 \
   wolfi-base=1-r8 \
@@ -71,19 +71,19 @@ PQC-SLHDSA 1-r0 Q1WMTW5EOQhBR1ZKp3QRl/u3yyMIo=
 apk-tools 2.14.13-r1 Q14YF4Kelxu3Rgq9+JxTy+N61oS/I=
 busybox 1.38.0-r4 Q1jhIRCvcJEWA3sI2roAiWE4IeUIE=
 ca-certificates-bundle 20261118-r0 Q1MBPRPk9vWcZci2HFWoBf5wFjCng=
-glibc-2.44 2.44-r38 Q1gaASE+pxPFLYin/D1l/hxcteDZ0=
-glibc-2.44-locale-posix 2.44-r38 Q1DwDN9G8IvoyPE87kgRQUOeK9B8k=
-ld-linux-2.44 2.44-r38 Q1gixSvrxQs27qaDIrc5h+pDaKPr4=
+glibc-2.44 2.44-r39 Q16oolvckQcDnjlnYImJQxBNDxnJQ=
+glibc-2.44-locale-posix 2.44-r39 Q1QUHfst2xtBGn58A5Uz7huekkGxs=
+ld-linux-2.44 2.44-r39 Q1EtZyyO/Smp+bPCupkZEabvU85MM=
 libbrotlicommon1 1.2.1-r4 Q1COZSrx/FvfYz7P8A5i8Efk+Te4Y=
 libbrotlidec1 1.2.1-r4 Q1ytpxBJMhBm3PQEnszbJfHgljQDg=
 libbrotlienc1 1.2.1-r4 Q1WvMjqhPxtupIzptfF5isxhh/qs8=
-libcrypt1-2.44 2.44-r38 Q1+5s+/nw1Ajkq4aDbekL/p1LWJgo=
+libcrypt1-2.44 2.44-r39 Q1PM3DKpzv6MQ5sFt4g7zL9GzlUDU=
 libcrypto3 3.6.5-r5 Q12JONrpXfu8gu2IlmYlARH09n4hc=
 libgcc 16.2.0-r5 Q1u+PM7EtOrS8BQarHdsB57bgL/qo=
 libssl3 3.6.5-r5 Q1Lfx+Bfr91VnKL7aK8HQ9fL9pG98=
 libxcrypt 4.5.2-r8 Q1+8LswRqfx4C6qb8NnOfwhjKSNWc=
-openssl-4.0-libcrypto 4.0.4-r6 Q1M7lzqs+Gp9XQnZ8nfY6bCd7W4z8=
-openssl-4.0-libssl 4.0.4-r6 Q1ALxpzkgUlIEyAPXj/qqle4zMpyQ=
+openssl-4.0-libcrypto 4.0.5_git20261222-r0 Q1KoEFJwUisfldNEb4EKyXxbn+Eb4=
+openssl-4.0-libssl 4.0.5_git20261222-r0 Q18jZNG7C5FwYht0nTZILYZYOEH/M=
 openssl-provider-legacy-allowed 4.1.1-r1 Q1ymOby+K9RuPqREadHaZbmivjQTU=
 tzdata 2026f-r1 Q1cdrGv6s+qn9lI+45Ryun/zMCgk8=
 wolfi-base 1-r8 Q1egnVthiILKJnfZ8GWxkmDaHFEKI=
@@ -94,7 +94,7 @@ zlib 1.4-r1 Q1DLtqwoDyfSo16JEZfg3cc7WZobk=
 LOCKED
 FACTORY_EOF
 
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:08fde33c72c0d405d41a7176291e445d12572ce9adc8fe494aa0be6e92f826a5 AS packages-arm64
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc AS packages-arm64
 ARG SOURCE_DATE_EPOCH
 RUN <<'FACTORY_EOF'
 set -eu
@@ -107,19 +107,19 @@ apk add --no-cache --repositories-file /dev/null \
   apk-tools=2.14.13-r1 \
   busybox=1.38.0-r4 \
   ca-certificates-bundle=20261118-r0 \
-  glibc-2.44=2.44-r38 \
-  glibc-2.44-locale-posix=2.44-r38 \
-  ld-linux-2.44=2.44-r38 \
+  glibc-2.44=2.44-r39 \
+  glibc-2.44-locale-posix=2.44-r39 \
+  ld-linux-2.44=2.44-r39 \
   libbrotlicommon1=1.2.1-r4 \
   libbrotlidec1=1.2.1-r4 \
   libbrotlienc1=1.2.1-r4 \
-  libcrypt1-2.44=2.44-r38 \
+  libcrypt1-2.44=2.44-r39 \
   libcrypto3=3.6.5-r5 \
   libgcc=16.2.0-r5 \
   libssl3=3.6.5-r5 \
   libxcrypt=4.5.2-r8 \
-  openssl-4.0-libcrypto=4.0.4-r6 \
-  openssl-4.0-libssl=4.0.4-r6 \
+  openssl-4.0-libcrypto=4.0.5_git20261222-r0 \
+  openssl-4.0-libssl=4.0.5_git20261222-r0 \
   openssl-provider-legacy-allowed=4.1.1-r1 \
   tzdata=2026f-r1 \
   wolfi-base=1-r8 \
@@ -151,19 +151,19 @@ PQC-SLHDSA 1-r0 Q1so6uCKyEb7u+03OQmGqNsso1m1Y=
 apk-tools 2.14.13-r1 Q1Qsds1JQjG/DM8j2yXhl43/S1yzk=
 busybox 1.38.0-r4 Q1zF2ydFbnqG3s4WfnZQ9fUUratfI=
 ca-certificates-bundle 20261118-r0 Q1Ck5zIcB9TB4TLDRMUYW1vUXaeCY=
-glibc-2.44 2.44-r38 Q1gEsNhlII4u3cyPq8nEhxcnwTgmk=
-glibc-2.44-locale-posix 2.44-r38 Q1U1EBBShyP9scHLVfPG/tQvr+Cgc=
-ld-linux-2.44 2.44-r38 Q1u8cq2pM042OGMtbOHaWwbZWOcZI=
+glibc-2.44 2.44-r39 Q1q44aM9caO5GGI3Kp0jkb/GEW9gk=
+glibc-2.44-locale-posix 2.44-r39 Q1JHG4BajG0Uxo/GNW2ugxiYFnWK8=
+ld-linux-2.44 2.44-r39 Q1wQWnxXztemId8zPV6j0i+6z8lT8=
 libbrotlicommon1 1.2.1-r4 Q11xQxk9sKFQ5dbHLwKw2lOJzCDOs=
 libbrotlidec1 1.2.1-r4 Q1SQX7DYFOD83HLzK2npGUWIvAook=
 libbrotlienc1 1.2.1-r4 Q1nACWHzZ/7LFTAoLPtvenAMoG7bw=
-libcrypt1-2.44 2.44-r38 Q15nEErItMs9FUlAYkJRGCKMKAVEQ=
+libcrypt1-2.44 2.44-r39 Q19T4mF76eU/NIHJf2/oAXNar5h/4=
 libcrypto3 3.6.5-r5 Q1h2hm3+uOInicDyzLoF7Jr1gFjcI=
 libgcc 16.2.0-r5 Q10K15B+liHs0BK45aBs5zGYbeKiA=
 libssl3 3.6.5-r5 Q1GHcyKn4907FNKOl/nVdk1GlDxWQ=
 libxcrypt 4.5.2-r8 Q1JFLn2Ew1moZF5p1DqUqKsUoqLfg=
-openssl-4.0-libcrypto 4.0.4-r6 Q11wBQdTrZSCjttaeSVfgysAxxmg0=
-openssl-4.0-libssl 4.0.4-r6 Q1IfWeCoks+/1GcEss0mOnmMKfwN8=
+openssl-4.0-libcrypto 4.0.5_git20261222-r0 Q1+xS1Yu/cI8jHHfX2nwSrJP8HC+M=
+openssl-4.0-libssl 4.0.5_git20261222-r0 Q1rEFV+wEGxYVdjRCgV1bbtC9X03I=
 openssl-provider-legacy-allowed 4.1.1-r1 Q1EKQSst7qolTsftHOcvI2z29Ikks=
 tzdata 2026f-r1 Q14bEqYw/52dsRycZuly49pYfEOew=
 wolfi-base 1-r8 Q1DCOggJlC+msh7Y9c30stS/DPdeM=
